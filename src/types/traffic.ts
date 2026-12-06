@@ -28,6 +28,8 @@ export interface Vehicle {
   target_crossing?: 1 | 2;
   has_passed_stopline: boolean;
   status: 'APPROACHING' | 'WAITING' | 'PASSING' | 'STRANDED' | 'EXITED' | 'ACCIDENT';
+  // FIX: Asli ya Nakli - pata chale gaadi kahan se aayi
+  source?: 'REAL_CAMERA' | 'REAL_CAMERA_MANUAL_ENTRY' | 'SIMULATION' | 'ADMIN';
 }
 
 export interface CameraNode {
@@ -55,6 +57,22 @@ export interface CameraNode {
   crash_sound_detected: boolean;
   assigned_signal: SignalColor;
   time_remaining_s: number;
+  // FIX: Asli Camera ke liye naye fields - Modal isko use karega
+  is_live_camera?: boolean; // true = asli mobile camera chalu hai
+  live_stream_active?: boolean; // true = video chal raha hai
+  source?: 'REAL_CAMERA' | 'SIMULATION';
+  last_seen_at?: string; // aakhri baar kab data aaya
+}
+
+// FIX: Naya Type - Asli Camera se aane wala data
+export interface LiveCameraFeed {
+  camera_id: string;
+  plate_no: string;
+  type: VehicleType;
+  speed_kmh: number;
+  helmet?: boolean;
+  timestamp: string;
+  source: 'REAL_CAMERA' | 'REAL_CAMERA_MANUAL_ENTRY';
 }
 
 export interface TrafficSignal {
