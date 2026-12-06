@@ -19,7 +19,9 @@ export const INITIAL_CAMERAS: CameraNode[] = [
       ocr: 'EasyOCR v2.1 (Plate Recognizer)',
       audio_mfcc: 'MFCC Siren/Crash Classifier'
     },
-    current_detections_count: 2,
+    current_detections_count: 0, // FIX: Pehle 2 tha - ab 0, asli gaadi aayegi tabhi badhega
+    last_plate_read: undefined,
+    last_speed_kmh: undefined,
     audio_decibels: 54,
     siren_detected: false,
     crash_sound_detected: false,
@@ -43,7 +45,9 @@ export const INITIAL_CAMERAS: CameraNode[] = [
       ocr: 'EasyOCR v2.1 (Plate Recognizer)',
       audio_mfcc: 'MFCC Siren/Crash Classifier'
     },
-    current_detections_count: 3,
+    current_detections_count: 0, // FIX: Pehle 3 tha - yahi wajah thi ki hamesha 3 gaadi dikhti thi
+    last_plate_read: undefined,
+    last_speed_kmh: undefined,
     audio_decibels: 58,
     siren_detected: false,
     crash_sound_detected: false,
@@ -67,7 +71,9 @@ export const INITIAL_CAMERAS: CameraNode[] = [
       ocr: 'EasyOCR v2.1 (Plate Recognizer)',
       audio_mfcc: 'MFCC Siren/Crash Classifier'
     },
-    current_detections_count: 1,
+    current_detections_count: 0,
+    last_plate_read: undefined,
+    last_speed_kmh: undefined,
     audio_decibels: 52,
     siren_detected: false,
     crash_sound_detected: false,
@@ -91,7 +97,9 @@ export const INITIAL_CAMERAS: CameraNode[] = [
       ocr: 'EasyOCR v2.1 (Plate Recognizer)',
       audio_mfcc: 'MFCC Siren/Crash Classifier'
     },
-    current_detections_count: 2,
+    current_detections_count: 0,
+    last_plate_read: undefined,
+    last_speed_kmh: undefined,
     audio_decibels: 55,
     siren_detected: false,
     crash_sound_detected: false,
@@ -117,7 +125,9 @@ export const INITIAL_CAMERAS: CameraNode[] = [
       ocr: 'EasyOCR v2.1 (Plate Recognizer)',
       audio_mfcc: 'MFCC Siren/Crash Classifier'
     },
-    current_detections_count: 2,
+    current_detections_count: 0,
+    last_plate_read: undefined,
+    last_speed_kmh: undefined,
     audio_decibels: 53,
     siren_detected: false,
     crash_sound_detected: false,
@@ -141,7 +151,9 @@ export const INITIAL_CAMERAS: CameraNode[] = [
       ocr: 'EasyOCR v2.1 (Plate Recognizer)',
       audio_mfcc: 'MFCC Siren/Crash Classifier'
     },
-    current_detections_count: 1,
+    current_detections_count: 0,
+    last_plate_read: undefined,
+    last_speed_kmh: undefined,
     audio_decibels: 56,
     siren_detected: false,
     crash_sound_detected: false,
@@ -165,7 +177,9 @@ export const INITIAL_CAMERAS: CameraNode[] = [
       ocr: 'EasyOCR v2.1 (Plate Recognizer)',
       audio_mfcc: 'MFCC Siren/Crash Classifier'
     },
-    current_detections_count: 2,
+    current_detections_count: 0,
+    last_plate_read: undefined,
+    last_speed_kmh: undefined,
     audio_decibels: 51,
     siren_detected: false,
     crash_sound_detected: false,
@@ -189,7 +203,9 @@ export const INITIAL_CAMERAS: CameraNode[] = [
       ocr: 'EasyOCR v2.1 (Plate Recognizer)',
       audio_mfcc: 'MFCC Siren/Crash Classifier'
     },
-    current_detections_count: 3,
+    current_detections_count: 0,
+    last_plate_read: undefined,
+    last_speed_kmh: undefined,
     audio_decibels: 57,
     siren_detected: false,
     crash_sound_detected: false,
@@ -215,7 +231,9 @@ export const INITIAL_CAMERAS: CameraNode[] = [
       ocr: 'EasyOCR v2.1 (Plate Recognizer)',
       audio_mfcc: 'MFCC Siren/Crash Classifier'
     },
-    current_detections_count: 2,
+    current_detections_count: 0,
+    last_plate_read: undefined,
+    last_speed_kmh: undefined,
     audio_decibels: 59,
     siren_detected: false,
     crash_sound_detected: false,
@@ -239,7 +257,9 @@ export const INITIAL_CAMERAS: CameraNode[] = [
       ocr: 'EasyOCR v2.1 (Plate Recognizer)',
       audio_mfcc: 'MFCC Siren/Crash Classifier'
     },
-    current_detections_count: 2,
+    current_detections_count: 0,
+    last_plate_read: undefined,
+    last_speed_kmh: undefined,
     audio_decibels: 58,
     siren_detected: false,
     crash_sound_detected: false,
@@ -249,17 +269,17 @@ export const INITIAL_CAMERAS: CameraNode[] = [
 ];
 
 export const INITIAL_TRAFFIC_SIGNALS: TrafficSignal[] = [
-  // Crossing 1
-  { crossing_id: 1, direction: 'North', color: 'GREEN', timer_s: 4, vehicle_count: 2, avg_speed_kmh: 48, earliest_eta_s: 2.1 },
-  { crossing_id: 1, direction: 'East', color: 'RED', timer_s: 3, vehicle_count: 3, avg_speed_kmh: 42, earliest_eta_s: 3.8 },
-  { crossing_id: 1, direction: 'South', color: 'RED', timer_s: 3, vehicle_count: 1, avg_speed_kmh: 50, earliest_eta_s: 4.2 },
-  { crossing_id: 1, direction: 'West', color: 'RED', timer_s: 3, vehicle_count: 2, avg_speed_kmh: 44, earliest_eta_s: 4.0 },
+  // Crossing 1 - FIX: vehicle_count sab 0
+  { crossing_id: 1, direction: 'North', color: 'GREEN', timer_s: 4, vehicle_count: 0, avg_speed_kmh: 0, earliest_eta_s: 0 },
+  { crossing_id: 1, direction: 'East', color: 'RED', timer_s: 3, vehicle_count: 0, avg_speed_kmh: 0, earliest_eta_s: 0 },
+  { crossing_id: 1, direction: 'South', color: 'RED', timer_s: 3, vehicle_count: 0, avg_speed_kmh: 0, earliest_eta_s: 0 },
+  { crossing_id: 1, direction: 'West', color: 'RED', timer_s: 3, vehicle_count: 0, avg_speed_kmh: 0, earliest_eta_s: 0 },
 
-  // Crossing 2
-  { crossing_id: 2, direction: 'North', color: 'GREEN', timer_s: 4, vehicle_count: 2, avg_speed_kmh: 45, earliest_eta_s: 1.9 },
-  { crossing_id: 2, direction: 'East', color: 'RED', timer_s: 3, vehicle_count: 1, avg_speed_kmh: 40, earliest_eta_s: 3.5 },
-  { crossing_id: 2, direction: 'South', color: 'RED', timer_s: 3, vehicle_count: 2, avg_speed_kmh: 46, earliest_eta_s: 4.1 },
-  { crossing_id: 2, direction: 'West', color: 'RED', timer_s: 3, vehicle_count: 3, avg_speed_kmh: 52, earliest_eta_s: 2.8 },
+  // Crossing 2 - FIX: vehicle_count sab 0
+  { crossing_id: 2, direction: 'North', color: 'GREEN', timer_s: 4, vehicle_count: 0, avg_speed_kmh: 0, earliest_eta_s: 0 },
+  { crossing_id: 2, direction: 'East', color: 'RED', timer_s: 3, vehicle_count: 0, avg_speed_kmh: 0, earliest_eta_s: 0 },
+  { crossing_id: 2, direction: 'South', color: 'RED', timer_s: 3, vehicle_count: 0, avg_speed_kmh: 0, earliest_eta_s: 0 },
+  { crossing_id: 2, direction: 'West', color: 'RED', timer_s: 3, vehicle_count: 0, avg_speed_kmh: 0, earliest_eta_s: 0 },
 ];
 
 export const INITIAL_STOLEN_VEHICLES: StolenVehicleRecord[] = [
@@ -286,12 +306,12 @@ export const DEFAULT_CROSSING_TIMING: import('../types/traffic').CrossingSignalT
 };
 
 export const DEFAULT_CONFIG: SystemConfig = {
-  speed_limit_kmh: 60,      // NH-299 speed limit
-  boss_pc_connected: true,  // Boss PC Dell 3310 online
-  sound_announcements_enabled: false, // Default false until user unmutes / clicks enable sound
+  speed_limit_kmh: 60,
+  boss_pc_connected: true,
+  sound_announcements_enabled: false,
   announcement_language: 'HINDI',
   speaker_volume: 80,
-  road_area_sqm: 3500,      // Middle corridor segment road area
+  road_area_sqm: 3500,
   crossing_timings: {
     1: { ...DEFAULT_CROSSING_TIMING },
     2: { ...DEFAULT_CROSSING_TIMING },
