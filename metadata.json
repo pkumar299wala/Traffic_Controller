@@ -1,0 +1,6 @@
+{
+  "name": "NH-299 Smart Traffic Management System",
+  "description": "Autonomous Edge AI Traffic Management System for NH-299 with Dell 3310 Boss PC, 10 Edge AI Cameras, Dynamic Signal Coordination, Density Jam Diversion, Emergency Green Corridor, and E-Challan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
