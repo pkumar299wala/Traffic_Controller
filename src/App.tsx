@@ -17,6 +17,13 @@ export default function App() {
   const [selectedCameraId, setSelectedCameraId] = useState<string | null>(null);
   const [isAdminModalOpen, setIsAdminModalOpen] = useState<boolean>(false);
 
+  // FIX: Quick Entry ke liye state
+  const [quickPlate, setQuickPlate] = useState('');
+  const [quickCamera, setQuickCamera] = useState('NH299-2');
+  const [quickType, setQuickType] = useState<'Bike' | 'Car' | 'Truck' | 'Ambulance'>('Bike');
+  const [quickSpeed, setQuickSpeed] = useState(45);
+  const [quickHelmet, setQuickHelmet] = useState(true);
+
   useEffect(() => {
     // Start simulation loop
     trafficSimulator.start();
@@ -34,6 +41,14 @@ export default function App() {
 
   const selectedCamera = simState.cameras.find(c => c.id === selectedCameraId) || null;
 
+  // FIX: Quick Entry se asli gaadi bhejo
+  const sendQuickRealVehicle = () => {
+    const clean = quickPlate.toUpperCase().trim().replace(/\s/g, '');
+    if (!clean) { alert('Pehle Plate Number likhiye - jaise UP61AB1234'); return; }
+    trafficSimulator.addRealVehicle(clean, quickType, quickSpeed, quickCamera, quickHelmet);
+    setQuickPlate('');
+  };
+
   return (
     <div className="min-h-screen bg-[#090d16] text-slate-100 flex flex-col font-sans">
       {/* Top Bar Contract */}
@@ -44,6 +59,62 @@ export default function App() {
         soundEnabled={simState.config.sound_announcements_enabled}
         onOpenAdminModal={() => setIsAdminModalOpen(true)}
       />
+
+      {/* FIX: REAL MODE PATTI - Sabse upar */}
+      <div className="bg-emerald-950/80 border-b border-emerald-800 px-4 py-2">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center gap-2 justify-between">
+          <div className="flex items-center gap-2 text-xs">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="font-bold text-emerald-300">● REAL MODE ON</span>
+            <span className="text-emerald-200/70">Nakli Gaadi Band - Sirf Asli Camera Data</span>
+            <span className="bg-emerald-900 text-emerald-200 px-2 py-0.5 rounded font-mono">Gaadi: {simState.vehicles.length} | Challan: {simState.challans.length}</span>
+          </div>
+          <button
+            onClick={() => { trafficSimulator.clearFakeVehicles(); alert('Saaf ho gaya - Ab road khaali hai'); }}
+            className="text-[11px] px-3 py-1 bg-red-500 text-white font-bold rounded-lg"
+          >
+            🧹 Clear Fake / Saaf Karo
+          </button>
+        </div>
+      </div>
+
+      {/* FIX: QUICK ENTRY - Bina Camera Khole Gaadi Bhejo */}
+      <div className="bg-slate-950/80 border-b border-slate-800 px-4 py-3">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center gap-2">
+          <span className="text-xs font-bold text-amber-300 whitespace-nowrap">🚗 Asli Gaadi Bhejo:</span>
+          <input
+            value={quickPlate}
+            onChange={e => setQuickPlate(e.target.value.toUpperCase())}
+            placeholder="UP61AB1234"
+            className="flex-1 min-w-[140px] p-2 bg-slate-800 text-white rounded-lg font-mono tracking-widest border border-slate-700 text-sm"
+          />
+          <select value={quickCamera} onChange={e => setQuickCamera(e.target.value)} className="p-2 bg-slate-800 text-white rounded-lg border border-slate-700 text-sm">
+            <option value="NH299-1">NH299-1 - C1 North</option>
+            <option value="NH299-2">NH299-2 - C1 East</option>
+            <option value="NH299-3">NH299-3 - C1 South</option>
+            <option value="NH299-4">NH299-4 - C1 West</option>
+            <option value="NH299-5">NH299-5 - C2 North</option>
+            <option value="NH299-6">NH299-6 - C2 East</option>
+            <option value="NH299-7">NH299-7 - C2 South</option>
+            <option value="NH299-8">NH299-8 - C2 West</option>
+            <option value="NH299-9">NH299-9 - Mid East</option>
+            <option value="NH299-10">NH299-10 - Mid West</option>
+          </select>
+          <select value={quickType} onChange={e => setQuickType(e.target.value as any)} className="p-2 bg-slate-800 text-white rounded-lg border border-slate-700 text-sm">
+            <option value="Bike">Bike</option>
+            <option value="Car">Car</option>
+            <option value="Truck">Truck</option>
+            <option value="Ambulance">Ambulance</option>
+          </select>
+          <input type="number" value={quickSpeed} onChange={e => setQuickSpeed(Number(e.target.value))} className="w-20 p-2 bg-slate-800 text-white rounded-lg border border-slate-700 text-sm" placeholder="Speed" />
+          {quickType === 'Bike' && (
+            <label className="flex items-center gap-1 text-xs text-slate-300 whitespace-nowrap">
+              <input type="checkbox" checked={quickHelmet} onChange={e => setQuickHelmet(e.target.checked)} /> Helmet?
+            </label>
+          )}
+          <button onClick={sendQuickRealVehicle} className="px-4 py-2 bg-amber-500 text-slate-950 font-bold rounded-lg text-sm whitespace-nowrap">✅ BOSS PC KO BHEJO</button>
+        </div>
+      </div>
 
       {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
